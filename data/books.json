@@ -1,0 +1,121 @@
+[
+  {
+    "id": "b1",
+    "title": "Madol Doova",
+    "author": "Martin Wickramasinghe",
+    "price": 1200,
+    "coverUrl": "https://picsum.photos/seed/b1/400/600",
+    "description": "A coming-of-age adventure about a mischievous boy and his friend who run away to a small island in southern Sri Lanka.",
+    "reviews": [
+      {
+        "id": "r1",
+        "name": "Nadun",
+        "rating": 5,
+        "comment": "A classic I read again every year.",
+        "createdAt": "2026-11-20T10:00:00.000Z"
+      },
+      {
+        "id": "r2",
+        "name": "Kasun",
+        "rating": 4,
+        "comment": "Funny and nostalgic. Great for all ages.",
+        "createdAt": "2026-11-22T14:30:00.000Z"
+      },
+      {
+        "id": "89844cb1-f8a1-4d23-b1de-081e57c9553d",
+        "name": "test",
+        "rating": 5,
+        "comment": "dpoj",
+        "createdAt": "2026-12-01T05:48:01.383Z"
+      },
+      {
+        "id": "3105fd58-d976-49c6-bf90-6381615efd0d",
+        "name": "test",
+        "rating": 5,
+        "comment": "cdgo",
+        "createdAt": "2026-12-01T05:50:48.521Z"
+      },
+      {
+        "id": "9b1f8fa6-1a4e-4ae1-808f-ad7095c97bb3",
+        "name": "hi",
+        "rating": 3,
+        "comment": "this is a test",
+        "createdAt": "2026-12-01T05:51:04.608Z"
+      },
+      {
+        "id": "c2152280-3637-47c8-b22d-999c362ebb7e",
+        "createdAt": "2026-12-01T18:22:32.234Z",
+        "name": "Nadun",
+        "comment": "very interesting novel",
+        "rating": 5
+      }
+    ]
+  },
+  {
+    "id": "b2",
+    "title": "Gamperaliya",
+    "author": "Martin Wickramasinghe",
+    "price": 1650,
+    "coverUrl": "https://picsum.photos/seed/b2/400/600",
+    "description": "A family saga showing how a traditional village changes as modern life arrives in early twentieth-century Sri Lanka.",
+    "reviews": [
+      {
+        "id": "r3",
+        "name": "Dilani",
+        "rating": 5,
+        "comment": "Beautifully written and deeply moving.",
+        "createdAt": "2026-11-18T09:15:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "b3",
+    "title": "Anil's Ghost",
+    "author": "Michael Ondaatje",
+    "price": 2800,
+    "coverUrl": "https://picsum.photos/seed/b3/400/600",
+    "description": "A forensic anthropologist returns to Sri Lanka to investigate a mystery during a time of civil conflict.",
+    "reviews": [
+      {
+        "id": "r4",
+        "name": "Ishara",
+        "rating": 4,
+        "comment": "Slow at first, but the ending stayed with me.",
+        "createdAt": "2026-11-15T18:45:00.000Z"
+      },
+      {
+        "id": "r5",
+        "name": "Tharindu",
+        "rating": 3,
+        "comment": "Interesting story, though a bit hard to follow.",
+        "createdAt": "2026-11-25T08:00:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "b4",
+    "title": "Viragaya",
+    "author": "Martin Wickramasinghe",
+    "price": 1450,
+    "coverUrl": "https://picsum.photos/seed/b4/400/600",
+    "description": "A reflective novel about a young man torn between worldly life and his search for inner peace.",
+    "reviews": []
+  },
+  {
+    "id": "b5",
+    "title": "Running in the Family",
+    "author": "Michael Ondaatje",
+    "price": 2400,
+    "coverUrl": "https://picsum.photos/seed/b5/400/600",
+    "description": "A playful memoir in which the author returns to Sri Lanka to piece together the colourful stories of his family.",
+    "reviews": [
+      {
+        "id": "r6",
+        "name": "Sachini",
+        "rating": 5,
+        "comment": "Funny, warm and full of character.",
+        "createdAt": "2026-11-27T16:20:00.000Z"
+      }
+    ]
+  }
+]
