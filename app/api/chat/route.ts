@@ -44,6 +44,7 @@ export async function POST(req: Request) {
             })
         },
         toolApproval: { addReview: "user-approval" },
+        experimental_toolApprovalSecret: process.env.TOOL_APPROVAL_SECRET,
     });
 
     return createUIMessageStreamResponse({

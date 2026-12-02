@@ -12,7 +12,7 @@ function ReviewsPage({ reviews }: { reviews: Review[] }) {
         ):(
           <ul className="mt-6 space-y-4">
             
-        {reviews.map((review) => (
+        {[...reviews].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map((review) => (
             <li key={review.id} className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
               <div className="flex items-center justify-between">
                 <p className="font-medium">{review.name}</p>

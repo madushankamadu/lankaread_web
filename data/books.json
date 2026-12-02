@@ -44,9 +44,16 @@
       },
       {
         "id": "c2152280-3637-47c8-b22d-999c362ebb7e",
-        "createdAt": "2026-12-01T18:22:32.234Z",
         "name": "Nadun",
+        "rating": 5,
         "comment": "very interesting novel",
+        "createdAt": "2026-12-01T18:22:32.234Z"
+      },
+      {
+        "id": "90426b4c-ab5a-4032-8be6-e05fd0e599a8",
+        "createdAt": "2026-12-02T03:37:48.414Z",
+        "name": "Nadun",
+        "comment": "A timeless classic about childhood",
         "rating": 5
       }
     ]

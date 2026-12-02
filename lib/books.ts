@@ -1,17 +1,25 @@
 import "server-only"
-import { readFile, writeFile } from "fs/promises";
+import { neon } from "@neondatabase/serverless";
 import { type Book, type NewReview, BooklistSchema } from "./schema";
-import path from "path";
 import { cacheLife, cacheTag } from "next/cache";
+const sql = neon(process.env.DATABASE_URL!);
 
-const booksFilepath = path.join(process.cwd(), "data", "books.json");
 export async function readBooks(): Promise<Book[]> {
-    const raw: unknown = JSON.parse(await readFile(booksFilepath, "utf-8"));
-    return BooklistSchema.parse(raw);
-}
-
-export async function saveBooks(books: Book[]): Promise<void>{
-    await writeFile(booksFilepath, JSON.stringify(books, null, 2), "utf-8");
+    const rows = await sql`
+    SELECT b.id, b.title, b.author, b.price,
+           b.cover_url AS "coverUrl", b.description,
+           COALESCE(
+             json_agg(json_build_object(
+               'id', r.id, 'name', r.name, 'rating', r.rating, 'comment', r.comment,
+               'createdAt', to_char(r.created_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
+             ) ORDER BY r.created_at) FILTER (WHERE r.id IS NOT NULL),
+             '[]'
+           ) AS reviews
+    FROM books b
+    LEFT JOIN reviews r ON r.book_id = b.id
+    GROUP BY b.id
+    ORDER BY b.id`;
+    return BooklistSchema.parse(rows);
 }
 
 export async function getBooks() {
@@ -33,10 +41,8 @@ export async function getBook(id: string) {
 
 // Write: no "use cache" here. Writes are never cached.
 export async function addReview(bookId: string, input: NewReview): Promise<void> {
-  const books = await readBooks();
-  const book = books.find((b) => b.id === bookId);
-  if (!book) throw new Error(`Book ${bookId} not found`);
-
-  book.reviews.push({ id: crypto.randomUUID(), createdAt: new Date().toISOString(), ...input });
-  await saveBooks(books);
+  // FK on reviews.book_id rejects unknown books, so no manual existence check.
+  await sql`
+    INSERT INTO reviews (id, book_id, name, rating, comment)
+    VALUES (${crypto.randomUUID()}, ${bookId}, ${input.name}, ${input.rating}, ${input.comment})`;
 }

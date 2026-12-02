@@ -11,6 +11,9 @@
   "dependencies": {
     "@ai-sdk/google": "^4.0.129",
     "@ai-sdk/react": "^4.0.191",
+    "@neon/config": "^1.14.13",
+    "@neon/env": "^2.1.16",
+    "@neondatabase/serverless": "^1.2.2",
     "ai": "^7.0.186",
     "next": "16.4.6",
     "react": "19.3.0",

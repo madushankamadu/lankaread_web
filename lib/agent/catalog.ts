@@ -4,6 +4,7 @@ import {z} from "zod";
 import {getAverage} from "@/lib/rating"
 import { NewReviewSchema } from "../schema";
 import { revalidateTag } from "next/cache";
+import { after } from "next/server";
 
 export const SearchBooksInput = z.object({
     query: z.string().optional().describe("Words to match in the title or author"),
@@ -42,7 +43,7 @@ export type AddReviewInput = z.infer<typeof AddReviewInputSchema>
 
 export async function addReviewInput({bookId, ...review}: AddReviewInput ) {
     await addReview(bookId,review)
-    revalidateTag(`book-${bookId}`,{expire: 0})
+    after(() => revalidateTag(`book-${bookId}`, { expire: 0 }));
     return { ok: true, message: "Review added." };
 }
 
