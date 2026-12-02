@@ -18,3 +18,10 @@ CREATE TABLE IF NOT EXISTS reviews (
 );
 
 CREATE INDEX IF NOT EXISTS reviews_book_id_idx ON reviews(book_id);
+
+-- RAG: semantic search over books (768-dim Gemini embeddings)
+CREATE EXTENSION IF NOT EXISTS vector;
+ALTER TABLE books ADD COLUMN IF NOT EXISTS embedding vector(768);
+-- RAG: semantic search over books (768-dim Gemini embeddings)
+CREATE EXTENSION IF NOT EXISTS vector;
+ALTER TABLE books ADD COLUMN IF NOT EXISTS embedding vector(768);
