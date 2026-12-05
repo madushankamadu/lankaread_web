@@ -18,7 +18,8 @@ export default async function HomePage() {
           </Link>
           <nav className="flex items-center gap-6 text-sm font-medium text-stone-600">
             <Link href="/" className="text-stone-900">Books</Link>
-            <Link href="/" className="hover:text-stone-900">About</Link>
+            <Link href="/ask" className="hover:text-stone-900">Ask AI</Link>
+            <Link href="/about" className="hover:text-stone-900">About</Link>
           </nav>
         </div>
       </header>

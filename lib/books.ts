@@ -46,3 +46,18 @@ export async function addReview(bookId: string, input: NewReview): Promise<void>
     INSERT INTO reviews (id, book_id, name, rating, comment)
     VALUES (${crypto.randomUUID()}, ${bookId}, ${input.name}, ${input.rating}, ${input.comment})`;
 }
+
+
+export async function searchBookIdsByEmbedding(
+    embedding: number[],
+    maxPrice?: number,
+    limit = 5
+): Promise<string[]> {
+    const rows = await sql`SELECT id FROM books
+    WHERE embedding IS NOT NULL
+    AND (${maxPrice ?? null}::numeric IS NULL OR price <= ${maxPrice ?? null})
+    ORDER BY embedding <=> ${JSON.stringify(embedding)}::vector
+    LIMIT ${limit}`;
+
+    return rows.map((r) => r.id as string);
+}

@@ -1,14 +1,16 @@
 import "server-only";
-import { getBook, getBooks, addReview } from "../books";
+import { getBook, getBooks, addReview, searchBookIdsByEmbedding } from "../books";
 import {z} from "zod";
 import {getAverage} from "@/lib/rating"
 import { NewReviewSchema } from "../schema";
 import { revalidateTag } from "next/cache";
 import { after } from "next/server";
+import { embed } from "ai";
+import { google } from "@ai-sdk/google";
 
 export const SearchBooksInput = z.object({
-    query: z.string().optional().describe("Words to match in the title or author"),
-    author: z.string().optional().describe("Author name; partial match is fine"),
+    query: z.string().optional().describe("What the reader wants, in their own words: topic, theme, mood, title or author name. Matched by meaning; typos are fine."),
+    author: z.string().optional().describe("Only for an exact, correctly spelled author filter. If unsure of spelling, put the name in query instead."),
     maxPrice: z.number().optional().describe("Maximum price in LKR"),
     minRating: z.number().min(1).max(5).optional().describe("Minimum average rating, 1-5"),
 });
@@ -52,16 +54,19 @@ export async function searchBooks(input: SearchBooksInput){
     const q = input.query?.toLowerCase().trim();
     const author = input.author?.toLowerCase().trim();
 
-
-
-    const results = books.map((b) => ({
+    let candidate = books;
+    if(q){
+        const ids = await searchBookIdsByEmbedding(await embedQuery(q), input.maxPrice);
+        candidate = ids.map((id) => books.find((b) => b.id === id)).filter((b) => b !== undefined);
+    }
+    const results = candidate.map((b) => ({
         id: b.id,
         title: b.title,
         author: b.author,
         price: b.price,
         averageRating: getAverage(b.reviews),
         reviewCount: b.reviews.length,
-    })).filter((b) => !q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q))
+    }))
     .filter((b) => !author || b.author.toLowerCase().includes(author))
     .filter((b) => input.maxPrice === undefined || input.maxPrice >= b.price)
     .filter((b) => input.minRating === undefined || (b.averageRating !== null && b.averageRating >= input.minRating))
@@ -72,3 +77,13 @@ export async function searchBooks(input: SearchBooksInput){
 }
 
 
+async function embedQuery(text: string):Promise<number[]> {
+  const {embedding} = await embed(
+    {
+        model: google.embeddingModel("gemini-embedding-001"),
+        value: text,
+        providerOptions: {google:  { outputDimensionality: 768, taskType: "RETRIEVAL_QUERY" }}
+    }
+  );
+  return embedding;
+}
