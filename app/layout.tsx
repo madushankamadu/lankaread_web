@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   },
   description: "Discover Sri Lankan books, read honest reviews and ask an AI book assistant.",
   openGraph: { siteName: "LankaReads", type: "website" },
+  verification: { google: "qFUX4pKh95yq5L4gYh_8sPocEVJlasrYy810O-OX6Lw" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
