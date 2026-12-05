@@ -13,8 +13,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LankaReads",
-  description: "Discover Sri Lankan books, read reviews and ask an AI book assistant.",
+  metadataBase: new URL("https://lankaread-web.netlify.app"),
+  title: {
+    default: "LankaReads: Sri Lankan books and reviews",
+    template: "%s · LankaReads",
+  },
+  description: "Discover Sri Lankan books, read honest reviews and ask an AI book assistant.",
+  openGraph: { siteName: "LankaReads", type: "website" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
